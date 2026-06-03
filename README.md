@@ -19,8 +19,8 @@ Secrets (`auth.json`) and runtime state (`sessions/`) deliberately stay in
 ## Fresh machine
 
 ```sh
-git clone <remote> pi   # into wherever; e.g. ~/Documents/Vasanth/pi-lab/pi
-cd pi && ./setup.sh      # recreates the ~/.pi/agent/ symlinks
+git clone <remote> pi-config   # into wherever; e.g. ~/Documents/Vasanth/pi-lab/pi-config
+cd pi-config && ./setup.sh      # recreates the ~/.pi/agent/ symlinks
 ```
 
 ## Typecheck extensions

@@ -9,12 +9,17 @@ mkdir -p "$AGENT"
 
 for item in agents extensions AGENTS.md settings.json; do
 	target="$AGENT/$item"
-	if [ -L "$target" ]; then
-		echo "ok (already a symlink): $item"
+	want="$REPO/$item"
+	if [ -L "$target" ] && [ "$(readlink "$target")" = "$want" ]; then
+		echo "ok (already linked): $item"
+	elif [ -L "$target" ]; then
+		# wrong or dangling symlink (e.g. the repo was moved/renamed) — repoint it
+		ln -sfn "$want" "$target"
+		echo "relinked: $item"
 	elif [ -e "$target" ]; then
 		echo "WARN: $target exists and is NOT a symlink — move it aside, then re-run"
 	else
-		ln -s "$REPO/$item" "$target"
+		ln -s "$want" "$target"
 		echo "linked: $item"
 	fi
 done
