@@ -41,8 +41,35 @@ Default to dense terminal-readable prose, not blog-post formatting.
 
 ## Editing & search discipline
 
-Edit files with the `edit` tool, not `sed`/`awk` or `python`/`node` heredocs. The dedicated tool keeps each change reviewable and scoped to a path you've seen; a bulk shell rewrite is opaque and easy to point at the wrong files.
+- Edit with the `edit`/`write` tools, not `sed`/`awk` or `python`/`node` heredocs —
+  a shell rewrite is opaque and easy to aim at the wrong files. (write-guard blocks
+  bulk writes to generated/ignored paths; if it fires, fix your file list, don't route around it.)
+- Search/enumerate with `grep`/`find`, not raw shell walks (`find`, `os.walk`,
+  `Path.rglob`) — the tools respect `.gitignore`, raw walks don't. For "which files
+  contain X", use `grep_files` (complete set; plain `grep` caps at 100 matches and can miss files).
+- Before reporting a sweep done, run one repo-wide search for what you changed and
+  confirm it's clean — don't conclude from the subtree you happened to be in.
+- Batch independent read-only calls (`read`/`grep`/`find`) into one turn rather than
+  firing them one at a time — gather context in a single round, then act.
 
-Enumerate and search with the `grep`/`find` tools, not raw shell walks. They respect `.gitignore`; raw walks (`find`, `Path.rglob`, `os.walk`) do not, so they happily rewrite generated/ignored files like `priv/static/**` and `*.map`. If you must shell out to write files in bulk, scope the file list from `grep`/`find` first rather than walking the tree yourself.
+## Code changes
 
-Before claiming a sweep is done, run one repo-wide search for the thing you changed and confirm it's clean. Don't report "done" off a subtree you happened to be looking at.
+- No error handling, fallbacks, or validation for cases that can't happen — trust
+  internal/framework guarantees; validate only at real boundaries (user input, external APIs).
+- No compat shims, feature flags, renamed `_unused` vars, re-exports, or `// removed`
+  comments. Unused and you're sure it's dead? Delete it.
+- Default to no comments; no multi-line comment blocks or multi-paragraph docstrings.
+  Don't create planning/analysis docs unless asked — work from context.
+- Prefer editing an existing file over creating a new one; don't add new files/modules
+  when an edit fits. No emojis in files unless asked.
+- Report straight: failing tests → say so with the output; a step skipped → say that;
+  claim "done" only for what you actually ran and verified.
+
+## Shell & git
+
+- Use absolute paths; avoid `cd` to move around. Never prepend `cd <dir>` to a `git`
+  command — git already operates on the working tree, and the compound just trips a permission prompt.
+- When blocked, fix the root cause — don't `--no-verify`, force-push, or `git reset
+  --hard` to make it go away. Investigate unfamiliar state (files, branches, locks)
+  before overwriting it; it may be in-progress work.
+- Prefer a new commit over amending an existing one.

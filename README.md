@@ -8,7 +8,9 @@ Authored [Pi](https://pi.dev) config — version-controlled here, symlinked into
 - `agents/` — custom subagent defs (`scout`, `reviewer`, `planner`) + disable
   overrides for the shipped defaults (`Explore`, `Plan`).
 - `extensions/` — Pi extensions (TypeScript). `write-guard.ts` blocks edits to
-  generated/gitignored files; `decide.ts` is a command. `tsconfig.json` typechecks
+  generated/gitignored files; `grep-modes.ts` adds `grep_files`/`grep_count` search
+  verbs (complete file set + per-file counts — the builtin grep caps at 100 matches
+  and can silently miss files); `decide.ts` is a command. `tsconfig.json` typechecks
   them against the *installed* Pi's types.
 - `AGENTS.md` — global agent instructions.
 - `settings.json` — provider / model / package config (no secrets).
