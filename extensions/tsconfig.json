@@ -1,0 +1,27 @@
+{
+  // Typecheck Pi extensions in this directory against the *installed* Pi's
+  // public types — no build step, always matches the running `pi` version.
+  //
+  // Run (offline-repeatable; npx caches typescript after first fetch):
+  //   npx -y -p typescript@5.9.3 tsc -p ~/.pi/agent/extensions/tsconfig.json
+  //
+  // The `paths` entry pins the bare import to the global install's dist .d.ts.
+  // If `pi` is ever installed somewhere else, update that one absolute path
+  // (find it with: `readlink -f "$(which pi)"`). `skipLibCheck` keeps Pi's own
+  // declaration files from reporting their internal errors as ours.
+  "compilerOptions": {
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "types": [],
+    "paths": {
+      "@earendil-works/pi-coding-agent": [
+        "/opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/dist/index.d.ts"
+      ]
+    }
+  },
+  "include": ["*.ts"]
+}

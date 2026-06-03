@@ -1,0 +1,7 @@
+# Secrets and runtime state live in ~/.pi/agent/, never here. Listed defensively
+# so they can't be committed even if something gets moved in by accident.
+auth.json
+sessions/
+*-debug.log
+node_modules/
+.DS_Store
