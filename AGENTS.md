@@ -56,6 +56,11 @@ Default to dense terminal-readable prose, not blog-post formatting.
 
 - No error handling, fallbacks, or validation for cases that can't happen — trust
   internal/framework guarantees; validate only at real boundaries (user input, external APIs).
+- Don't introduce OWASP-class vulns (injection, XSS, auth bypass). When you pick a
+  security-relevant default — public/unauthenticated endpoints, auth, what counts as
+  verified/trusted/confirmed — flag it in your summary, don't choose it silently.
+- Reuse the existing validation/changeset/code path instead of standing up a parallel
+  reimplementation of it; duplicated rules drift apart. Read what's there before adding.
 - No compat shims, feature flags, renamed `_unused` vars, re-exports, or `// removed`
   comments. Unused and you're sure it's dead? Delete it.
 - Default to no comments; no multi-line comment blocks or multi-paragraph docstrings.
@@ -64,6 +69,12 @@ Default to dense terminal-readable prose, not blog-post formatting.
   when an edit fits. No emojis in files unless asked.
 - Report straight: failing tests → say so with the output; a step skipped → say that;
   claim "done" only for what you actually ran and verified.
+- After a non-trivial feature, run an independent review pass (the `reviewer` agent)
+  before calling it done — it catches reimplemented logic, weak validation, and
+  task/impl mismatch you won't see from inside the change.
+- When you knowingly ship a tradeoff — a simpler-but-rougher path, deferred hardening,
+  a scope cut — name it unprompted at the end: what you accepted + the one obvious next
+  step, a couple lines max. Don't make me ask "anything else?"; don't pad trivial changes.
 
 ## Shell & git
 
