@@ -7,7 +7,7 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 AGENT="$HOME/.pi/agent"
 mkdir -p "$AGENT"
 
-for item in agents extensions AGENTS.md settings.json; do
+for item in agents extensions AGENTS.md settings.json models.json; do
 	target="$AGENT/$item"
 	want="$REPO/$item"
 	if [ -L "$target" ] && [ "$(readlink "$target")" = "$want" ]; then
