@@ -1,10 +1,18 @@
 {
-  "lastChangelogVersion": "0.78.0",
-  "defaultProvider": "openai-codex",
-  "defaultModel": "gpt-5.5",
-  "defaultThinkingLevel": "medium",
+  "lastChangelogVersion": "0.79.9",
+  "defaultProvider": "anthropic",
+  "defaultModel": "claude-opus-4-8",
+  "defaultThinkingLevel": "high",
   "packages": [
     "npm:@juicesharp/rpiv-ask-user-question",
-    "npm:@tintinweb/pi-subagents"
-  ]
+    "npm:@tintinweb/pi-subagents",
+    "npm:pi-anthropic-oauth"
+  ],
+  "enabledModels": [
+    "deepseek/deepseek-v4-pro",
+    "anthropic/claude-fable-5",
+    "anthropic/claude-opus-4-8",
+    "anthropic/claude-sonnet-4-6"
+  ],
+  "theme": "dark"
 }

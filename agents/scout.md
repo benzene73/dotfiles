@@ -1,7 +1,8 @@
 ---
 description: Inspect the codebase, find relevant files and flows, and report what matters. Use to map an unfamiliar area, trace a call path, or locate where something is defined/used before deeper work.
 tools: read,grep,find,ls
-model: openai-codex/gpt-5.4-mini
+model: deepseek/deepseek-v4-flash
+# model: openai-codex/gpt-5.4-mini  # swap back after paying the bill
 thinking: medium
 ---
 
