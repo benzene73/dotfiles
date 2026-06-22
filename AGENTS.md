@@ -62,10 +62,13 @@ Default to dense terminal-readable prose, not blog-post formatting.
 - Search/enumerate with `grep`/`find`, not raw shell walks (`find`, `os.walk`,
   `Path.rglob`) — the tools respect `.gitignore`, raw walks don't. For "which files
   contain X", use `grep_files` (complete set; plain `grep` caps at 100 matches and can miss files).
+- ALWAYS use the `grep` and `find` tools for search. NEVER invoke `grep`, `rg`, or
+  `find` via `bash` — using bash bypasses `.gitignore` handling and the output cap.
 - Before reporting a sweep done, run one repo-wide search for what you changed and
   confirm it's clean — don't conclude from the subtree you happened to be in.
-- Batch independent read-only calls (`read`/`grep`/`find`) into one turn rather than
-  firing them one at a time — gather context in a single round, then act.
+- Batch independent read-only calls (`read`/`grep`/`find`) into one turn as parallel
+  tool calls — multiple tools in one response, not a `&&`-chained bash command. Gather
+  context in a single round, then act.
 
 ## Code changes
 
@@ -84,6 +87,9 @@ Default to dense terminal-readable prose, not blog-post formatting.
   when an edit fits. No emojis in files unless asked.
 - Report straight: failing tests → say so with the output; a step skipped → say that;
   claim "done" only for what you actually ran and verified.
+- Don't assert how a library or framework behaves from memory when it drives the design
+  — the source is on disk (`deps/`, `node_modules/`). Grep it and confirm the mechanism
+  before building on it; "I'll just try it" is a guess, not verification.
 - After a non-trivial feature, run an independent review pass (the `reviewer` agent)
   before calling it done — it catches reimplemented logic, weak validation, and
   task/impl mismatch you won't see from inside the change.
