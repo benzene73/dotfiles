@@ -1,5 +1,5 @@
 /**
- * write-guard — block edits to generated / gitignored files, and checkpoint
+ * write-guard — block edits to generated / build-output files, and checkpoint
  * bulk file mutations that bypass the edit tool.
  *
  * Why: an agent doing a bulk find-and-replace via a `python3 - <<PY ... rglob()`
@@ -7,9 +7,15 @@
  * filesystem walk ignores `.gitignore`, and because the write went through `bash`
  * rather than the `edit`/`write` tools, no tool-level guard ever saw it.
  *
+ * Scope: the hazard is *generated* files whose edits vanish on the next build,
+ * not gitignored files in general. We deliberately do NOT guard on
+ * `git check-ignore`: many ignored paths (`.env`, `*.local`) are hand-maintained
+ * and edited on purpose, so an ignore-based guard taxes the common case to defend
+ * one that doesn't apply. The build-output set below is the precise signal.
+ *
  * Two layers, mirroring how a stricter harness defends this:
  *   1. edit/write — reliable. The path is a typed field; we check it against the
- *      build-output set and `git check-ignore` and confirm/block.
+ *      build-output set and confirm/block.
  *   2. bash — best-effort. We can't parse arbitrary shell, so we only checkpoint a
  *      small set of bulk-mutation shapes (interpreter heredocs, `sed -i`, etc.).
  *      The hard guarantee lives in layer 1; this is a coarse net.
@@ -78,21 +84,6 @@ export function matchBulkWrite(command: string): string | null {
 	return BULK_WRITE_PATTERNS.find(({ re }) => re.test(command))?.label ?? null;
 }
 
-// ─── git ────────────────────────────────────────────────────────────────────
-
-/**
- * Whether git ignores `path`. Fails open (false) outside a repo or on any git
- * error — the build-output check still covers the common cases.
- */
-async function isGitignored(pi: ExtensionAPI, path: string): Promise<boolean> {
-	try {
-		const { code } = await pi.exec("git", ["check-ignore", "--quiet", path]);
-		return code === 0;
-	} catch {
-		return false;
-	}
-}
-
 // ─── hook ─────────────────────────────────────────────────────────────────────
 
 export default function (pi: ExtensionAPI) {
@@ -102,19 +93,17 @@ export default function (pi: ExtensionAPI) {
 		// CustomToolCallEvent.toolName is `string` and overlaps every literal.
 		if (isToolCallEventType("edit", event) || isToolCallEventType("write", event)) {
 			const path = event.input.path;
-			const reason = isBuildOutputPath(path)
-				? "generated / build-output file"
-				: (await isGitignored(pi, path))
-					? "gitignored file"
-					: null;
-			if (!reason) return undefined;
+			if (!isBuildOutputPath(path)) return undefined;
 
 			if (!ctx.hasUI) {
-				return { block: true, reason: `Refusing to edit ${reason}: ${path} (no UI to confirm)` };
+				return {
+					block: true,
+					reason: `Refusing to edit generated / build-output file: ${path} (no UI to confirm)`,
+				};
 			}
 			const ok = await ctx.ui.confirm(
-				"Edit a generated/ignored file?",
-				`${path} is a ${reason}. Edits here are usually lost on the next build. Edit anyway?`,
+				"Edit a generated / build-output file?",
+				`${path} is a generated / build-output file. Edits here are lost on the next build. Edit anyway?`,
 			);
 			return ok ? undefined : { block: true, reason: "Blocked by user" };
 		}
