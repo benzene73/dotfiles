@@ -3,7 +3,7 @@
   // public types — no build step, always matches the running `pi` version.
   //
   // Run (offline-repeatable; npx caches typescript after first fetch):
-  //   npx -y -p typescript@5.9.3 tsc -p ~/.pi/agent/extensions/tsconfig.json
+  //   npx -y -p typescript@5.9.3 tsc -p pi/extensions/tsconfig.json
   //
   // The `paths` entry pins the bare import to the global install's dist .d.ts.
   // If `pi` is ever installed somewhere else, update that one absolute path

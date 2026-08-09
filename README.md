@@ -1,37 +1,38 @@
-# pi config
+# dotfiles
 
-Authored [Pi](https://pi.dev) config — version-controlled here, symlinked into
-`~/.pi/agent/` so Pi loads it globally (active in every project, regardless of cwd).
+Personal configuration shared across macOS and Windows.
 
 ## Layout
 
-- `agents/` — custom subagent defs (`scout`, `reviewer`, `planner`) + disable
-  overrides for the shipped defaults (`Explore`, `Plan`).
-- `extensions/` — Pi extensions (TypeScript). `grep-modes.ts` adds
-  `grep_files`/`grep_count` search verbs (complete file set + per-file counts — the builtin grep caps at 100 matches
-  and can silently miss files); `edit-args-sanitizer.ts` strips junk keys from
-  `edit` tool calls at `message_end`, before Pi's strict validation would reject
-  the whole edit; `decide.ts` is a command. `tsconfig.json` typechecks
-  them against the *installed* Pi's types.
-- `AGENTS.md` — global agent instructions.
-- `settings.json` — provider / model / package config (no secrets).
+- `pi/` — global [Pi](https://pi.dev) agent instructions, agents, extensions, models, and settings.
+- `zed/` — shared [Zed](https://zed.dev) settings and keybindings.
+- `setup-macos.sh` — links Pi and Zed config into the current macOS user profile.
+- `setup-windows.ps1` — links Pi and Zed config into the current Windows user profile.
 
-Secrets (`auth.json`) and runtime state (`sessions/`) deliberately stay in
-`~/.pi/agent/` and are never tracked here — see `.gitignore`.
+The setup scripts are idempotent. If a destination contains a different regular file or directory, the script moves it to a timestamped backup before creating the symlink.
 
 ## Fresh machine
 
-```sh
-git clone <remote> pi-config   # into wherever; e.g. ~/Documents/Vasanth/pi-lab/pi-config
-cd pi-config && ./setup.sh      # recreates the ~/.pi/agent/ symlinks
-```
-
-## Typecheck extensions
+### macOS
 
 ```sh
-npx -y -p typescript@5.9.3 tsc -p extensions/tsconfig.json
+git clone https://github.com/benzene73/dotfiles.git ~/Documents/Vasanth/pi-lab/dotfiles
+~/Documents/Vasanth/pi-lab/dotfiles/setup-macos.sh
 ```
 
-The `tsconfig.json` pins types to the global Pi install
-(`/opt/homebrew/lib/node_modules/@earendil-works/pi-coding-agent/dist`). If Pi
-moves, update that one path (find it with `readlink -f "$(which pi)"`).
+### Windows
+
+Enable Windows Developer Mode so unprivileged symbolic links work, then run PowerShell:
+
+```powershell
+git clone https://github.com/benzene73/dotfiles.git "$HOME\Documents\dotfiles"
+& "$HOME\Documents\dotfiles\setup-windows.ps1"
+```
+
+Zed extensions and machine-specific binaries are deliberately not synchronized. Keep OS-specific paths and shell configuration out of the shared `zed/settings.json`.
+
+## Pi extension typecheck
+
+```sh
+npx -y -p typescript@5.9.3 tsc -p pi/extensions/tsconfig.json
+```
