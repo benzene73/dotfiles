@@ -57,8 +57,9 @@ Default to dense terminal-readable prose, not blog-post formatting.
 ## Editing & search discipline
 
 - Edit with the `edit`/`write` tools, not `sed`/`awk` or `python`/`node` heredocs —
-  a shell rewrite is opaque and easy to aim at the wrong files. (write-guard blocks
-  bulk writes to generated/ignored paths; if it fires, fix your file list, don't route around it.)
+  a shell rewrite is opaque and easy to aim at the wrong files. Never bulk-write into
+  generated/build-output paths (`priv/static`, `_build`, `deps`, `node_modules`, `*.map`);
+  those edits vanish on the next build.
 - Search/enumerate with `grep`/`find`, not raw shell walks (`find`, `os.walk`,
   `Path.rglob`) — the tools respect `.gitignore`, raw walks don't. For "which files
   contain X", use `grep_files` (complete set; plain `grep` caps at 100 matches and can miss files).
@@ -92,7 +93,8 @@ Default to dense terminal-readable prose, not blog-post formatting.
   before building on it; "I'll just try it" is a guess, not verification.
 - After a non-trivial feature, run an independent review pass (the `reviewer` agent)
   before calling it done — it catches reimplemented logic, weak validation, and
-  task/impl mismatch you won't see from inside the change.
+  task/impl mismatch you won't see from inside the change. Do not use it for minor,
+  well-scoped changes already covered by focused tests.
 - When you knowingly ship a tradeoff — a simpler-but-rougher path, deferred hardening,
   a scope cut — name it unprompted at the end: what you accepted + the one obvious next
   step, a couple lines max. Don't make me ask "anything else?"; don't pad trivial changes.

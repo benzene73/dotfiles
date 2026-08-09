@@ -23,8 +23,9 @@
  * to set. No pagination/offset — a complete file/count list is small by nature;
  * the only cap here is a generous output limit on the rendered list.
  *
- * Convention: see write-guard.ts. Docblock (what / why / scope+limits) → config
- * consts → pure helpers → registration + I/O at the bottom.
+ * Convention for extensions in this dir: docblock (what / why / scope+limits) →
+ * config consts → pure helpers (exported, so they read as the spec) → registration
+ * + I/O at the bottom. One concern per file. Fail open on uncertainty.
  */
 
 import type { AgentToolResult, ExtensionAPI } from "@earendil-works/pi-coding-agent";
