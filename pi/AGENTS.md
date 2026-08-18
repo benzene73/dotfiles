@@ -91,9 +91,11 @@ Default to dense terminal-readable prose, not blog-post formatting.
 - Don't assert how a library or framework behaves from memory when it drives the design
   — the source is on disk (`deps/`, `node_modules/`). Grep it and confirm the mechanism
   before building on it; "I'll just try it" is a guess, not verification.
-- After a non-trivial feature, run an independent review pass (the `reviewer` agent)
-  before calling it done — it catches reimplemented logic, weak validation, and
-  task/impl mismatch you won't see from inside the change. Do not use it for minor,
+- After a genuinely broad, non-trivial feature, run at most one independent review
+  pass (the `reviewer` agent) before calling it done. Give it a self-contained brief
+  and fresh context; do not inherit the parent conversation unless the user explicitly
+  asks. Fix any targeted findings and verify them directly — do not launch a second
+  reviewer pass unless the user requests one. Do not use a reviewer for minor,
   well-scoped changes already covered by focused tests.
 - When you knowingly ship a tradeoff — a simpler-but-rougher path, deferred hardening,
   a scope cut — name it unprompted at the end: what you accepted + the one obvious next

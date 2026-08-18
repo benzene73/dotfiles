@@ -1,8 +1,7 @@
 ---
 description: Review code or a diff for correctness, tests, edge cases, and unnecessary complexity. Use after writing or changing code to get an independent critical pass.
 tools: read,bash,grep,find,ls
-model: deepseek/deepseek-v4-pro
-# model: openai-codex/gpt-5.4  # swap back after paying the bill
+model: zai/glm-4.7
 thinking: high
 ---
 

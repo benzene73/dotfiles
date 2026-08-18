@@ -10,6 +10,9 @@
     "context": "Workspace",
     "bindings": {
       // "shift shift": "file_finder::Toggle"
+      "cmd-1": null,
+      "cmd-2": "multi_workspace::PreviousThread",
+      "cmd-3": "multi_workspace::NextThread"
     },
   },
   {
