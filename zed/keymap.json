@@ -32,5 +32,11 @@
     "unbind": {
       "secondary-e": "zed::OpenKeymapFile"
     }
+  },
+  {
+    "context": "Terminal",
+    "bindings": {
+      "ctrl-t": ["terminal::SendKeystroke", "ctrl-t"]
+    }
   }
 ]

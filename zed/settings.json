@@ -7,6 +7,13 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "line_ending": "enforce_lf",
+  "debugger": {
+    "button": false
+  },
+  "collaboration_panel": {
+    "button": false
+  },
   "cli_default_open_behavior": "existing_window",
   "diff_view_style": "split",
   "git_panel": {
@@ -32,6 +39,11 @@
   },
   "agent_servers": {
     "codex-acp": {
+      "favorite_config_option_values": {
+        "mode": [
+          "agent-full-access"
+        ]
+      },
       "default_config_options": {
         "reasoning_effort": "medium"
       },
@@ -62,6 +74,6 @@
   "theme": {
     "mode": "dark",
     "light": "One Light",
-    "dark": "VSCode Dark Polished",
+    "dark": "VSCode Dark Modern",
   },
 }
