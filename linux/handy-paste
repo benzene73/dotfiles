@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+export YDOTOOL_SOCKET=/run/ydotoold/socket
+# Detach the clipboard owner without inheriting Handy's output pipes.
+printf '%s' "$1" | /usr/bin/wl-copy --foreground --type 'text/plain;charset=utf-8' >/dev/null 2>/dev/null &
+sleep 0.25
+# altwin:ctrl_alt_win maps physical left Alt (56) to logical Ctrl.
+/usr/bin/ydotool key 56:1 47:1 47:0 56:0

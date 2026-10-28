@@ -1,6 +1,7 @@
 # Dotfiles Agent Instructions
 
 This repository is the source of truth for shared Pi and Zed configuration.
+It also tracks the personal Fedora GNOME Handy setup under `linux/`.
 
 ## Bootstrap
 
@@ -21,4 +22,8 @@ The setup scripts back up conflicting destinations before linking. Do not replac
 - Edit tracked source files under `pi/` and `zed/`, not their installed symlinks.
 - Keep machine-specific paths, shells, binaries, and credentials out of shared Zed settings.
 - Never add Pi credentials or runtime state such as `auth.json`, `sessions/`, debug logs, or generated package directories.
+- For Fedora Handy setup, read the Fedora section of README.md. Quit Handy before
+  merging its settings. Do not run macOS setup on Linux or sync Handy's complete
+  settings store, recordings, history, models, logs, or caches. System service
+  installation is explicit via `setup-fedora.sh --system`; user setup is separate.
 - After changing Pi extensions, run `npx -y -p typescript@5.9.3 tsc -p pi/extensions/tsconfig.json`.
