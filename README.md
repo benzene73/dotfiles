@@ -4,11 +4,13 @@ Personal configuration for macOS, Windows, and Fedora GNOME.
 
 ## Layout
 
-- `pi/` — global [Pi](https://pi.dev) agent instructions, agents, extensions, models, and settings.
 - `zed/` — shared [Zed](https://zed.dev) settings and keybindings.
-- `setup-macos.sh` — links Pi and Zed config into the current macOS user profile.
-- `setup-windows.ps1` — links Pi and Zed config into the current Windows user profile.
+- `setup-macos.sh` — links Zed config into the current macOS user profile.
+- `macos/Brewfile` — Homebrew apps and CLI tools for macOS.
+- `macos/setup-apps.sh` — installs the Brewfile and applies defaults: CotEditor for text/config files (iA Writer keeps `.md`), three-finger swipe up for Mission Control, and AltTab's three-finger horizontal swipe for window switching.
+- `setup-windows.ps1` — links Zed config into the current Windows user profile.
 - `linux/` and `setup-fedora.sh` — Handy dictation on Fedora GNOME Wayland with the personal modifier-key mapping.
+- `archive/` — config for tools no longer in use (Pi), kept for reference and not installed.
 
 The setup scripts are idempotent. If a destination contains a different regular file or directory, the script moves it to a timestamped backup before creating the symlink.
 
@@ -17,9 +19,18 @@ The setup scripts are idempotent. If a destination contains a different regular 
 ### macOS
 
 ```sh
-git clone https://github.com/benzene73/dotfiles.git ~/Documents/Vasanth/pi-lab/dotfiles
-~/Documents/Vasanth/pi-lab/dotfiles/setup-macos.sh
+git clone https://github.com/benzene73/dotfiles.git ~/Documents/Projects/dotfiles
+~/Documents/Projects/dotfiles/setup-macos.sh
+~/Documents/Projects/dotfiles/macos/setup-apps.sh   # apps + system defaults
 ```
+
+`macos/setup-apps.sh` needs Homebrew. Some steps can only be done by hand afterwards:
+grant AltTab Accessibility and Screen & System Audio Recording, approve LuLu's
+system extension and content filter, activate the Cold Turkey Pro licence, and log
+out/in if trackpad gestures don't apply.
+
+Installed manually, not tracked here: iA Writer, CleanShot X, and qBittorrent
+(its Homebrew cask is disabled because the app is not notarized; download it from qbittorrent.org).
 
 ### Windows
 
@@ -64,7 +75,7 @@ Only selected preferences are merged into Handy's existing settings, preserving
 model, microphone, and other choices. Conflicting helper files are backed up
 before linking. Do not track Handy's full settings store (it can contain API
 keys), models, recordings, history, logs, or caches. Fedora setup does not install
-the Pi or Zed configuration.
+the Zed configuration.
 
 This follows Handy's [documented GNOME workaround](https://github.com/cjpais/Handy/blob/main/docs/troubleshooting/ubuntu-26-04-gnome-wayland/README.md),
 adapted and tested locally with Handy 0.9.8 on Fedora 44. It is not a guarantee
@@ -82,9 +93,3 @@ of native Wayland compatibility across versions.
   cause is unknown; do not restart it automatically at login or on a timer.
 - After setup, verify repeated dictation and insertion in a disposable text field.
   The helper must return promptly rather than waiting for the clipboard owner to exit.
-
-## Pi extension typecheck
-
-```sh
-npx -y -p typescript@5.9.3 tsc -p pi/extensions/tsconfig.json
-```

@@ -40,11 +40,6 @@ function Set-ConfigLink {
     Write-Host "linked: $Target"
 }
 
-$piRoot = Join-Path $HOME ".pi\agent"
-foreach ($item in @("agents", "extensions", "AGENTS.md", "settings.json", "models.json")) {
-    Set-ConfigLink -Source (Join-Path $Repo "pi\$item") -Target (Join-Path $piRoot $item)
-}
-
 $zedRoot = Join-Path $env:APPDATA "Zed"
 foreach ($item in @("settings.json", "keymap.json")) {
     Set-ConfigLink -Source (Join-Path $Repo "zed\$item") -Target (Join-Path $zedRoot $item)

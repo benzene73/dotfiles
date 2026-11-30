@@ -34,10 +34,6 @@ link_config() {
   echo "linked: $target"
 }
 
-for item in agents extensions AGENTS.md settings.json models.json; do
-  link_config "$REPO/pi/$item" "$HOME/.pi/agent/$item"
-done
-
 for item in settings.json keymap.json; do
   link_config "$REPO/zed/$item" "$HOME/.config/zed/$item"
 done

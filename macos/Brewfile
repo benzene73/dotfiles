@@ -1,0 +1,16 @@
+# Homebrew apps for macOS. Installed by macos/setup-apps.sh via `brew bundle`.
+
+# Command-line tools
+brew "gh"     # GitHub CLI
+brew "duti"   # set default apps (used by setup-apps.sh)
+
+# Apps
+cask "ghostty"              # terminal
+cask "raycast"              # launcher
+cask "firefox"
+cask "coteditor"            # default plain-text / config editor
+cask "iina"                 # video player
+cask "alt-tab"              # Windows-style window switching (3-finger swipe)
+cask "lulu"                 # outbound firewall
+cask "localsend"            # local file sharing
+cask "cold-turkey-blocker"  # licence (Pro) is activated separately
