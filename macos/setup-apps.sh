@@ -45,6 +45,16 @@ killall Dock 2>/dev/null || true
 # --- AltTab: three-finger horizontal swipe switches windows (Windows-style) --
 defaults write com.lwouis.alt-tab-macos nextWindowGesture -int 1
 
+# --- Hex: release the mic when idle, keep it warm 60 s after each dictation --
+# Needs Hex running (the `hex` CLI talks to the app); otherwise remind below.
+HEX_PENDING=1
+if command -v hex >/dev/null 2>&1 && hex status >/dev/null 2>&1; then
+  hex settings set release_microphone_while_idle true
+  hex settings set labs.keep_microphone_open true
+  hex settings set labs.keep_microphone_open_seconds 60
+  HEX_PENDING=0
+fi
+
 cat <<'EOF'
 
 Done. Manual steps (macOS only allows these by hand):
@@ -52,3 +62,6 @@ Done. Manual steps (macOS only allows these by hand):
   - LuLu: open it once and approve its system extension and content filter.
   - Trackpad gestures may need a log out/in to take effect.
 EOF
+if [ "$HEX_PENDING" = 1 ]; then
+  echo "  - Hex: open it, finish onboarding, then re-run this script to apply its mic settings."
+fi

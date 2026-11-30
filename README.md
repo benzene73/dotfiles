@@ -7,7 +7,7 @@ Personal configuration for macOS, Windows, and Fedora GNOME.
 - `zed/` — shared [Zed](https://zed.dev) settings and keybindings.
 - `setup-macos.sh` — links Zed config into the current macOS user profile.
 - `macos/Brewfile` — Homebrew apps and CLI tools for macOS.
-- `macos/setup-apps.sh` — installs the Brewfile and applies defaults: CotEditor for text/config files (iA Writer keeps `.md`), three-finger swipe up for Mission Control, and AltTab's three-finger horizontal swipe for window switching.
+- `macos/setup-apps.sh` — installs the Brewfile and applies defaults: CotEditor for text/config files (iA Writer keeps `.md`), three-finger swipe up for Mission Control, AltTab's three-finger horizontal swipe for window switching, and Hex releasing the mic when idle (60 s grace period).
 - `setup-windows.ps1` — links Zed config into the current Windows user profile.
 - `linux/` and `setup-fedora.sh` — Handy dictation on Fedora GNOME Wayland with the personal modifier-key mapping.
 - `archive/` — config for tools no longer in use (Pi), kept for reference and not installed.
