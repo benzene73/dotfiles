@@ -13,4 +13,5 @@ cask "iina"                 # video player
 cask "alt-tab"              # Windows-style window switching (3-finger swipe)
 cask "lulu"                 # outbound firewall
 cask "localsend"            # local file sharing
+cask "anomaly-hex"          # on-device voice dictation (Hex)
 cask "cold-turkey-blocker"  # licence (Pro) is activated separately
