@@ -24,6 +24,13 @@ git clone https://github.com/benzene73/dotfiles.git ~/Documents/Projects/dotfile
 ~/Documents/Projects/dotfiles/macos/setup-apps.sh   # apps + system defaults
 ```
 
+Rayburst comes from its developer's own tap, which Homebrew won't load until you
+trust it. Before running `setup-apps.sh`, run
+`brew tap aninsomniacy/rayburst && brew trust --cask aninsomniacy/rayburst/rayburst`.
+Otherwise that one cask fails and the script carries on without it. The app is
+unsigned: if macOS says it's damaged, run
+`xattr -dr com.apple.quarantine /Applications/Rayburst.app`.
+
 `macos/setup-apps.sh` needs Homebrew. Some steps can only be done by hand afterwards:
 grant AltTab Accessibility and Screen & System Audio Recording, approve LuLu's
 system extension and content filter, activate the Cold Turkey Pro licence, and log

@@ -1,5 +1,8 @@
 # Homebrew apps for macOS. Installed by macos/setup-apps.sh via `brew bundle`.
 
+# Third-party taps
+tap "aninsomniacy/rayburst"   # Rayburst developer's own tap (unsigned app)
+
 # Command-line tools
 brew "gh"     # GitHub CLI
 brew "duti"   # set default apps (used by setup-apps.sh)
@@ -13,5 +16,6 @@ cask "iina"                 # video player
 cask "alt-tab"              # Windows-style window switching (3-finger swipe)
 cask "lulu"                 # outbound firewall
 cask "localsend"            # local file sharing
+cask "aninsomniacy/rayburst/rayburst"  # download manager (needs `brew trust`, see README)
 cask "anomaly-hex"          # on-device voice dictation (Hex)
 cask "cold-turkey-blocker"  # licence (Pro) is activated separately
