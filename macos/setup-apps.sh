@@ -61,7 +61,7 @@ Done. Manual steps (macOS only allows these by hand):
   - AltTab: grant Accessibility and Screen & System Audio Recording, then relaunch it.
   - AltTab: if the 3-finger swipe stops working (e.g. after the battery runs out), quit and reopen AltTab.
   - Karabiner-Elements: open it, approve its system extension and Input Monitoring, then
-    Complex Modifications > Add predefined rule > enable "Swap ⌘⌫ and ⌥⌫".
+    Complex Modifications > Add predefined rule > enable both "Swap ⌘⌫ and ⌥⌫" and "Swap ⌘←/→ and ⌥←/→".
   - LuLu: open it once and approve its system extension and content filter.
   - Trackpad gestures may need a log out/in to take effect.
 EOF

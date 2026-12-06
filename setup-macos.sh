@@ -39,5 +39,5 @@ for item in settings.json keymap.json; do
 done
 
 # Karabiner rule (enable once in Karabiner: Complex Modifications > Add predefined rule)
-link_config "$REPO/macos/karabiner/swap-delete.json" \
-  "$HOME/.config/karabiner/assets/complex_modifications/dotfiles-swap-delete.json"
+link_config "$REPO/macos/karabiner/windows-word-keys.json" \
+  "$HOME/.config/karabiner/assets/complex_modifications/dotfiles-windows-word-keys.json"

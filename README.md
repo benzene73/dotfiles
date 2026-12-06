@@ -39,7 +39,8 @@ gestures don't apply.
 
 Karabiner: `setup-macos.sh` links the rule in `macos/karabiner/` into Karabiner's
 assets. Enable it once in Karabiner-Elements under Complex Modifications → Add
-predefined rule → "Swap ⌘⌫ and ⌥⌫". The swap is off in Finder, where ⌘⌫ is Move to Trash.
+predefined rule → enable both "Swap ⌘⌫ and ⌥⌫" and "Swap ⌘←/→ and ⌥←/→".
+Both are off in Finder, where ⌘⌫ is Move to Trash. In Firefox, Back becomes ⌥←.
 
 If AltTab's three-finger swipe stops working (for example after the battery runs
 out), quit and reopen AltTab.
