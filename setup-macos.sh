@@ -37,3 +37,7 @@ link_config() {
 for item in settings.json keymap.json; do
   link_config "$REPO/zed/$item" "$HOME/.config/zed/$item"
 done
+
+# Karabiner rule (enable once in Karabiner: Complex Modifications > Add predefined rule)
+link_config "$REPO/macos/karabiner/swap-delete.json" \
+  "$HOME/.config/karabiner/assets/complex_modifications/dotfiles-swap-delete.json"

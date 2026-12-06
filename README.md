@@ -33,8 +33,16 @@ unsigned: if macOS says it's damaged, run
 
 `macos/setup-apps.sh` needs Homebrew. Some steps can only be done by hand afterwards:
 grant AltTab Accessibility and Screen & System Audio Recording, approve LuLu's
-system extension and content filter, activate the Cold Turkey Pro licence, and log
-out/in if trackpad gestures don't apply.
+system extension and content filter, approve Karabiner-Elements' system extension and
+Input Monitoring, activate the Cold Turkey Pro licence, and log out/in if trackpad
+gestures don't apply.
+
+Karabiner: `setup-macos.sh` links the rule in `macos/karabiner/` into Karabiner's
+assets. Enable it once in Karabiner-Elements under Complex Modifications → Add
+predefined rule → "Swap ⌘⌫ and ⌥⌫". The swap is off in Finder, where ⌘⌫ is Move to Trash.
+
+If AltTab's three-finger swipe stops working (for example after the battery runs
+out), quit and reopen AltTab.
 
 Installed manually, not tracked here: iA Writer, CleanShot X, and qBittorrent
 (its Homebrew cask is disabled because the app is not notarized; download it from qbittorrent.org).
