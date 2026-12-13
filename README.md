@@ -42,8 +42,9 @@ assets. Enable it once in Karabiner-Elements under Complex Modifications → Add
 predefined rule → enable both "Swap ⌘⌫ and ⌥⌫" and "Swap ⌘←/→ and ⌥←/→".
 Both are off in Finder, where ⌘⌫ is Move to Trash. In Firefox, Back becomes ⌥←.
 
-If AltTab's three-finger swipe stops working (for example after the battery runs
-out), quit and reopen AltTab.
+AltTab's three-finger swipe tends to stop working after the Mac sleeps. The
+`sleepwatcher` service runs `macos/wakeup.sh` (linked as `~/.wakeup`) on every
+wake, which restarts AltTab. If the swipe still stops, quit and reopen AltTab.
 
 Installed manually, not tracked here: iA Writer, CleanShot X, and qBittorrent
 (its Homebrew cask is disabled because the app is not notarized; download it from qbittorrent.org).

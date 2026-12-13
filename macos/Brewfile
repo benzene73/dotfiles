@@ -6,6 +6,7 @@ tap "aninsomniacy/rayburst"   # Rayburst developer's own tap (unsigned app)
 # Command-line tools
 brew "gh"     # GitHub CLI
 brew "duti"   # set default apps (used by setup-apps.sh)
+brew "sleepwatcher", restart_service: :changed  # runs ~/.wakeup on wake (restarts AltTab)
 
 # Apps
 cask "ghostty"              # terminal

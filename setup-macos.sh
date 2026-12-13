@@ -41,3 +41,6 @@ done
 # Karabiner rule (enable once in Karabiner: Complex Modifications > Add predefined rule)
 link_config "$REPO/macos/karabiner/windows-word-keys.json" \
   "$HOME/.config/karabiner/assets/complex_modifications/dotfiles-windows-word-keys.json"
+
+# Wake hook for sleepwatcher (restarts AltTab so its gesture survives sleep)
+link_config "$REPO/macos/wakeup.sh" "$HOME/.wakeup"
